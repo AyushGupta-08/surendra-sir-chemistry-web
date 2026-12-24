@@ -1,4 +1,6 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
+import tailwindcssAnimate from "tailwindcss-animate";
 
 export default {
 	darkMode: ["class"],
@@ -110,8 +112,8 @@ export default {
 		}
 	},
 	plugins: [
-		require("tailwindcss-animate"),
-		function({ addUtilities }: { addUtilities: any }) {
+		tailwindcssAnimate,
+		plugin(({ addUtilities }) => {
 			const newUtilities = {
 				'.animation-delay-200': {
 					'animation-delay': '0.2s',
@@ -127,6 +129,6 @@ export default {
 				}
 			}
 			addUtilities(newUtilities)
-		}
+		})
 	],
 } satisfies Config;
