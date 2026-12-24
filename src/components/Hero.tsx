@@ -78,7 +78,7 @@ const Hero = () => {
           <div className="flex-1 relative animate-fade-in animation-delay-800">
             <div className="relative">
               <img 
-                src="/lovable-uploads/9bdf2ac9-e7e2-4837-89b8-bab42e518c8b.png" 
+                src="/images/hero-chemistry.png" 
                 alt="Surendra Yadav - Chemistry Teacher" 
                 className="w-full max-w-md mx-auto rounded-2xl shadow-2xl border-4 border-white/20"
               />

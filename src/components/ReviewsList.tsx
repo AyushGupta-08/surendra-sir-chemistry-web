@@ -1,5 +1,6 @@
 
-import React, { useEffect, useState } from 'react';
+import React from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { Card, CardContent } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
 import { Star } from "lucide-react";
@@ -100,28 +101,22 @@ const staticReviews: StaticReview[] = [
 ];
 
 const ReviewsList = () => {
-  const [reviews, setReviews] = useState<Review[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    fetchReviews();
-  }, []);
-
-  const fetchReviews = async () => {
-    try {
+  const {
+    data: reviews = [],
+    isLoading,
+    isError,
+  } = useQuery<Review[]>({
+    queryKey: ['reviews'],
+    queryFn: async () => {
       const { data, error } = await supabase
         .from('reviews')
         .select('*')
         .order('created_at', { ascending: false });
 
       if (error) throw error;
-      setReviews(data || []);
-    } catch (error) {
-      console.error('Error fetching reviews:', error);
-    } finally {
-      setIsLoading(false);
-    }
-  };
+      return data || [];
+    },
+  });
 
   const renderStars = (rating: number) => {
     return (
@@ -180,6 +175,11 @@ const ReviewsList = () => {
 
   return (
     <div className="grid grid-cols-1 gap-4 max-h-[600px] overflow-y-auto pr-2 scrollbar-thin">
+      {isError && (
+        <div className="rounded-md border border-yellow-500/40 bg-yellow-500/10 px-4 py-2 text-sm text-yellow-200">
+          Couldn't load the latest submitted reviews right now. Showing featured reviews below.
+        </div>
+      )}
       {allReviews.map((review) => (
         <Card key={review.id} className="bg-gradient-to-br from-slate-800 to-slate-900 border-slate-700 hover:border-teal-400/50 transition-colors duration-200">
           <CardContent className="p-4 md:p-5">
@@ -190,7 +190,11 @@ const ReviewsList = () => {
                 </div>
                 <div className="min-w-0">
                   <h4 className="font-semibold text-white text-sm md:text-base truncate">{review.name}</h4>
-                  <p className="text-teal-400 text-xs md:text-sm">Class {review.class}</p>
+                  <p className="text-teal-400 text-xs md:text-sm">
+                    {typeof review.class === 'number' || /^\d/.test(review.class)
+                      ? `Class ${review.class}`
+                      : review.class}
+                  </p>
                 </div>
               </div>
               {renderStars(review.rating)}
