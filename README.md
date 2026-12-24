@@ -1,73 +1,60 @@
-# Welcome to your Lovable project
+# Surendra Sir Chemistry Web
 
-## Project info
+Website for Surendra Sir's Chemistry tuition classes (ICSE & CBSE, Classes 9–12) in Jamshedpur.
 
-**URL**: https://surendra-sir-chemistry-web.lovable.app/
+**Live site:** [surendra-sir-chemistry-web.lovable.app](https://surendra-sir-chemistry-web.lovable.app/)
 
-## How can I edit this code?
+## Features
 
-There are several ways of editing your application.
+- **Course & Teacher Overview:** Hero, About, Courses, and SEO content sections covering ICSE & CBSE Class 9–12 batches.
+- **Student Reviews (Supabase):** Public review list and submission form backed by PostgreSQL with Row Level Security (RLS) and length/range constraints.
+- **Testimonials & Contact:** Curated student testimonials, contact details, and quick-action floating buttons.
+- **Free Sample Notes:** Downloadable Chemistry PDF notes hosted via [GitHub Releases (`notes-v1`)](https://github.com/AyushGupta-08/surendra-sir-chemistry-web/releases/tag/notes-v1) to keep the Git repository lightweight.
 
-**Use Lovable**
+## Tech Stack
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/308666ed-3bca-4f2c-a98e-6fd37ecb7d34) and start prompting.
+- [React 18](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
+- [Vite](https://vitejs.dev/)
+- [Tailwind CSS](https://tailwindcss.com/) + [shadcn/ui](https://ui.shadcn.com/)
+- [Supabase](https://supabase.com/) (reviews storage and RLS)
+- [GitHub Actions](https://github.com/features/actions) (CI lint and build checks)
 
-Changes made via Lovable will be committed automatically to this repo.
+## Local Development
 
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+**Prerequisites:** Node.js 20+ and npm.
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+git clone https://github.com/AyushGupta-08/surendra-sir-chemistry-web.git
+cd surendra-sir-chemistry-web
+npm ci
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+### Useful Scripts
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Start the local Vite development server |
+| `npm run lint` | Run ESLint across the codebase |
+| `npm run build` | Build the production bundle into `dist/` |
+| `npm run preview` | Preview the production build locally |
 
-**Use GitHub Codespaces**
+## Database Migrations
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+SQL migrations for Supabase live under [`supabase/migrations/`](./supabase/migrations/):
 
-## What technologies are used for this project?
+- `20250702161840-037ecfaa-8d06-43bb-802f-a58f274e0fdc.sql` — creates `public.reviews` with RLS enabled and index on `created_at`.
+- `20261224160500_tighten_reviews_constraints.sql` — adds trimmed length/range `CHECK` constraints (`NOT VALID` for safe rollout on existing data) and tightens the anonymous `INSERT` RLS policy.
 
-This project is built with:
+Apply pending migrations using the Supabase CLI or SQL Editor for your connected project.
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Sample Notes Assets
 
-## How can I deploy this project?
+Large PDF notes are stored in the [`notes-v1` GitHub Release](https://github.com/AyushGupta-08/surendra-sir-chemistry-web/releases/tag/notes-v1) rather than tracked in Git:
 
-Simply open [Lovable](https://lovable.dev/projects/308666ed-3bca-4f2c-a98e-6fd37ecb7d34) and click on Share -> Publish.
+- `d_f_block_elements.pdf` — D & F Block Elements sample notes
+- `organic_notes.pdf` — Organic Chemistry sample notes
 
-## Can I connect a custom domain to my Lovable project?
+## License
 
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+Licensed under the [MIT License](./LICENSE).

@@ -8,12 +8,12 @@ const SampleNotes = () => {
     {
       title: 'D & F Block Elements – Sample Notes',
       description: 'Click below to download the PDF',
-      pdfUrl: '/downloads/d_f_block_elements.pdf',
+      pdfUrl: 'https://github.com/AyushGupta-08/surendra-sir-chemistry-web/releases/download/notes-v1/d_f_block_elements.pdf',
     },
     {
       title: 'Organic Chemistry – Sample Notes',
       description: 'Click below to download the PDF',
-      pdfUrl: '/downloads/organic_notes.pdf',
+      pdfUrl: 'https://github.com/AyushGupta-08/surendra-sir-chemistry-web/releases/download/notes-v1/organic_notes.pdf',
     },
   ];
 
@@ -44,9 +44,10 @@ const SampleNotes = () => {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <a 
+                <a
                   href={note.pdfUrl}
-                  download
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="block"
                 >
                   <Button 
