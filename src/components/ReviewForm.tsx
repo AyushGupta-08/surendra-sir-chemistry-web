@@ -97,6 +97,7 @@ const ReviewForm = () => {
               value={formData.name}
               onChange={handleInputChange}
               placeholder="Your name"
+              maxLength={100}
               className="bg-slate-700 border-slate-600 text-white placeholder:text-gray-400"
               required
             />
@@ -145,6 +146,7 @@ const ReviewForm = () => {
               value={formData.feedback}
               onChange={handleInputChange}
               placeholder="Share your experience with Surendra Sir's classes..."
+              maxLength={1000}
               className="bg-slate-700 border-slate-600 text-white placeholder:text-gray-400 min-h-20"
               required
             />
